@@ -18,8 +18,8 @@ export default function Home() {
           <div className="hero-copy reveal">
             <div className="availability"><span aria-hidden="true" /> Los Angeles · Open to 2027 software engineering roles</div>
             <p className="hero-role">Software Engineer · Backend &amp; Applied AI</p>
-            <h1>Building reliable software for <span className="accent">high-stakes systems.</span></h1>
-            <p className="hero-deck">I build backend systems and developer tools. At Oracle, I rebuilt a pipeline processing 600,000 records a day. At Keck Medicine, I built a real-time bed capacity service piloted in the recovery unit.</p>
+            <h1>Backend systems for <span className="accent">healthcare and developer tools.</span></h1>
+            <p className="hero-deck">At Oracle, I rebuilt a pipeline processing 600,000 records a day. At Keck Medicine, I built a real-time bed capacity service piloted in the recovery unit.</p>
             <div className="cta-row hero-actions">
               <Link className="btn primary" to="/projects">View selected work <span aria-hidden="true">↗</span></Link>
               <a className="btn" href="/assets/Roshan_Dharan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
@@ -40,7 +40,7 @@ export default function Home() {
       <section className="proof-strip" aria-label="Selected impact">
         <div className="container proof-grid">
           <div><strong>600K</strong><span>records processed daily</span></div>
-          <div><strong>77%</strong><span>faster billing report</span></div>
+          <div><strong>77%</strong><span>lower billing report runtime</span></div>
           <div><strong>$12M</strong><span>eligible drug savings supported</span></div>
           <div><strong>$1M+</strong><span>projected annual savings</span></div>
         </div>
@@ -69,15 +69,14 @@ export default function Home() {
       </div></section>
 
       <section className="section focus-section"><div className="container focus-grid">
-        <div className="reveal"><span className="section-index">03 · Right now</span><h2>Learning, experimenting, refining.</h2><p>At USC, I’m deepening the theory behind language systems and secure software while exploring the next generation of agentic pipelines with Google’s Agent Development Kit.</p></div>
-        <div className="focus-list reveal">
-          <div className="focus-item"><span>Build · 01</span><strong>CSCI 544</strong><p>Building a language model on USC AI GPU infrastructure.</p></div>
-          <div className="focus-item"><span>Research · 02</span><strong>CSCI 530</strong><p>Writing a research paper in secure systems and applied security.</p></div>
-          <div className="focus-item"><span>Explore · 03</span><strong>Google ADK</strong><p>Designing and evaluating tool-using multi-agent workflows with Google’s Agent Development Kit.</p></div>
+        <div className="reveal"><span className="section-index">03 · USC research</span><h2>Does memory help a language model?</h2>
+          <p>In BrainSwap, our six-person CSCI 544 team tested associative memory and spiking neurons across ten tasks. We ran 334 training jobs to compare models under matched conditions.</p>
+          <Link className="text-link" to="/publications">Read the BrainSwap findings →</Link>
         </div>
+        <div className="reveal"><img style={{width: '100%'}} src="/assets/brainswap.svg" alt="On 20 Newsgroups, adding 64 memory slots worsened perplexity from 141.7 to 153.2." /></div>
       </div></section>
 
-      <section className="section toolkit-section"><div className="container toolkit-grid reveal"><div><span className="section-index">04 · Toolkit</span><h2>Built across the stack.</h2></div><div className="toolkit-groups"><p><b>Web development</b><span>Python · FastAPI · REST APIs · React</span></p><p><b>Data</b><span>PostgreSQL · Snowflake · Redis · MongoDB · CCL</span></p><p><b>AI / ML</b><span>PyTorch · LangGraph · LangChain · XGBoost · Transformers</span></p><p><b>Infrastructure</b><span>AWS · GCP · Docker · Kubernetes · GitHub Actions</span></p></div></div></section>
+      <section className="section toolkit-section"><div className="container toolkit-grid reveal"><div><span className="section-index">04 · Toolkit</span><h2>Built across the stack.</h2></div><div className="toolkit-groups"><p><b>Web development</b><span>Python · FastAPI · React · Express</span></p><p><b>Data</b><span>PostgreSQL · Snowflake · Redis · MongoDB · CCL</span></p><p><b>AI / ML</b><span>PyTorch · LangGraph · LangChain · XGBoost · Transformers</span></p><p><b>Infrastructure</b><span>Docker · Kubernetes · GitHub Actions · Linux</span></p></div></div></section>
 
       <section className="section closing-cta"><div className="container"><div className="closing-cta-inner reveal"><div><span className="section-index">Let’s build something useful</span><h2>Looking for a backend or AI engineer?</h2><p>I’m interested in teams solving difficult infrastructure, healthcare, and applied AI problems.</p></div><div className="cta-row"><CopyEmailButton id="copyEmailFooter" className="btn primary" email={EMAIL}>Copy email</CopyEmailButton><Link className="btn" to="/resume">View resume</Link></div></div></div></section>
     </>

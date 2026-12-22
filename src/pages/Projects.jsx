@@ -57,8 +57,8 @@ export default function Projects() {
           <div className="section-head reveal">
             <div>
               <span className="section-index">Engineering portfolio</span>
-              <h2>Projects built to answer hard questions.</h2>
-              <p>Agentic systems, clinical machine learning, and enterprise healthcare infrastructure—with architecture, decisions, and measurable outcomes.</p>
+              <h2>Engineering and research</h2>
+              <p>Distributed systems, applied AI, healthcare software and research at USC.</p>
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
               <span className="meta" id="projectCount" aria-live="polite">

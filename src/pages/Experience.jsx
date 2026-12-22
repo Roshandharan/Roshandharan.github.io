@@ -43,12 +43,12 @@ export default function Experience() {
                   </div>
                   <div>
                     <h3>University of Southern California</h3>
-                    <div className="meta">Los Angeles, CA • Aug 2025 – May 2027</div>
+                    <div className="meta">Los Angeles, CA • Aug 2025 – Expected May 2027</div>
                   </div>
                 </div>
                 <p><strong>Master of Science in Computer Science</strong></p>
                 <p className="education-gpa">GPA: 3.67/4</p>
-                <p className="education-coursework"><span>Coursework</span> CSCI 570 · CSCI 572 · DSCI 552 · CSCI 576</p>
+                <p className="education-coursework"><span>Coursework</span> CSCI 544 · CSCI 570 · CSCI 572 · DSCI 552 · CSCI 576</p>
               </article>
 
               <article className="card education-card reveal">
@@ -85,7 +85,8 @@ export default function Experience() {
               </div>
               <ul>
                 <li>Built a real-time bed capacity service using Cerner admission, discharge and transfer events. The team piloted it in the post-anesthesia care unit.</li>
-                <li>Led a six-person team developing a no-show prediction prototype with synthetic appointments, Snowflake, XGBoost and FastAPI.</li>
+                <li>Led a six-person team building a scheduling prototype with synthetic appointments. The React dashboard uses an Express API to show a weekly schedule and a searchable backlog of appointments at risk of leaving slots empty.</li>
+                <li>Migrated a health records report to Snowflake SQL, fixed duplicate rows and a time-zone offset, and traced a 1,245-encounter discrepancy to an upstream data gap.</li>
                 <li>Built an evaluation pipeline that scored more than 2,000 patient transfer summaries.</li>
                 <li>Shadowed staff across roughly 18 case-management roles. I’m building a Microsoft Copilot Studio assistant that summarizes information across these workflows in one place.</li>
               </ul>
@@ -103,24 +104,12 @@ export default function Experience() {
               </div>
               <ul>
                 <li>
-                  Architected scalable, concurrent backend pipelines (CCL, PL/SQL) on Oracle Health&rsquo;s Cerner
-                  Millennium platform, processing 600,000+ patient records daily to deliver financial reporting
-                  infrastructure informing $200M in revenue decisions across 17 departments.
+                  Owned more than 60 production changes across 40+ PL/SQL and CCL programs, including testing, peer review and rollback planning.
                 </li>
-                <li>
-                  Developed a 340B Extract service using CCL, PL/SQL, and MoveIT integration with Pharmacy Med
-                  Manager, reducing pharmacy drug spend by $12M while reclaiming 114 hours of manual effort annually.
-                </li>
-                <li>
-                  Implemented a CLABSI Audit backend service integrating PowerChart and Mobile Vitals Collection APIs
-                  via CCL, automating real-time monitoring for 500 patients weekly and eliminating 15 hours of manual
-                  nursing checks weekly.
-                </li>
-                <li>
-                  Optimized MedeAnalytics reporting infrastructure across 17 hospital departments using
-                  HealtheIntent and PL/SQL, engineering backend ETL workflows that cut report generation time by 40%
-                  and improved system reliability.
-                </li>
+                <li>Restored a financial analytics pipeline processing about 600,000 records daily. Compared four query plans and rebuilt the job in batches.</li>
+                <li>Built a daily 340B split-billing feed that supported $12M in eligible drug savings and replaced about 114 hours of manual work per year.</li>
+                <li>Combined central-line, infusion and nursing data into a CLABSI audit report that replaced about 500 manual checks each week, saving 15 hours.</li>
+                <li>Cut billing report runtime from 41 to 9 minutes and reduced scheduling query runtime by 63%.</li>
               </ul>
             </article>
 

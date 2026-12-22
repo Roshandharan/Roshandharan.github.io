@@ -6,8 +6,8 @@ export default function Publications() {
   return (
     <>
       <Seo
-        title="Publications | Roshan Dharan"
-        description="Publications and peer-reviewed work."
+        title="Research and Publications | Roshan Dharan"
+        description="BrainSwap, a USC CSCI 544 study of language models, and published work on battery management."
         path="/publications"
       />
 
@@ -15,25 +15,34 @@ export default function Publications() {
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <h2>Publications</h2>
-              <p>
-                Peer-reviewed work and public write-ups. For each, you can highlight methodology, results, and
-                reproducibility artifacts.
-              </p>
+              <h2>Research and publications</h2>
+              <p>Course research at USC and published work on battery management.</p>
             </div>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <Link className="btn" to="/projects">
-                Projects
-              </Link>
-              <a
-                className="btn primary"
-                href="https://milestoneresearch.in/JOURNALS/index.php/IJCLI/article/view/82"
-                target="_blank"
-                rel="noopener"
-              >
-                Open publication
-              </a>
+            <Link className="btn" to="/projects">All projects</Link>
+          </div>
+
+          <article className="case-study reveal">
+            <div className="case-study-media">
+              <img src="/assets/brainswap.svg" alt="Mean perplexity increased from 141.7 without memory slots to 153.2 with 64 slots." />
             </div>
+            <div className="case-study-copy">
+              <span className="eyebrow">USC · CSCI 544 · Fall 2026 · Course research</span>
+              <h3>BrainSwap</h3>
+              <p>Can a language model predict the next word more accurately if it can look up learned memories? On 20 Newsgroups, adding 64 Hopfield memory slots made predictions worse. Perplexity rose by 8% across three random seeds.</p>
+              <p>We compared two versions of the same decoder so that the memory slots were the only difference. A separate standard transformer scored 134.6. Lower perplexity means better predictions.</p>
+            </div>
+          </article>
+          <div className="grid grid-2" style={{marginBlock: '24px'}}>
+            <article className="card reveal">
+              <h3>How we tested it</h3>
+              <p>Our six-person team ran 334 training jobs across ten tasks in PyTorch. We recorded our predictions before running the experiments and matched the data, random seeds and training budgets for the main comparisons.</p>
+              <p>For intent classification, we tested whether the model could recognize new categories from stored examples without retraining. It could, but we found no clear advantage over looking up the nearest examples directly.</p>
+            </article>
+            <article className="card reveal">
+              <h3>What explained the memory savings?</h3>
+              <p>On long texts, recurrent networks used less GPU memory than a transformer. To isolate the effect of spiking neurons, we tested a second network with the same architecture and continuous outputs.</p>
+              <p>Both networks saved memory and updated predictions at a steady cost per word. Both also trained more slowly on long texts. The results point to recurrence as the source of the savings.</p>
+            </article>
           </div>
 
           <div className="grid grid-2">
@@ -65,16 +74,6 @@ export default function Publications() {
             </article>
           </div>
 
-          <hr className="sep" />
-
-          <article className="card reveal">
-            <h3>Suggested additions</h3>
-            <ul>
-              <li>Add a short abstract and key metrics (dataset size, evaluation protocol, and headline results).</li>
-              <li>Link a reproducibility repo (code, environment, checkpoints) if publicly shareable.</li>
-              <li>Include a one-slide visual summary for faster scanning.</li>
-            </ul>
-          </article>
         </div>
       </section>
     </>

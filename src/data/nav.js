@@ -2,6 +2,7 @@ export const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/experience', label: 'Experience' },
   { to: '/projects', label: 'Projects' },
+  { to: '/publications', label: 'Research' },
   { to: '/awards', label: 'Awards' },
   { to: '/resume', label: 'Resume' },
 ];
@@ -11,7 +12,7 @@ export const FOOTER_LABELS = {
   '/': 'Portfolio',
   '/experience': 'Experience',
   '/projects': 'Projects',
-  '/publications': 'Publications',
+  '/publications': 'Research and publications',
   '/certifications': 'Certifications',
   '/awards': 'Awards',
   '/resume': 'Resume',
