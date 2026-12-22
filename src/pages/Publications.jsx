@@ -7,7 +7,7 @@ export default function Publications() {
     <>
       <Seo
         title="Research and Publications | Roshan Dharan"
-        description="BrainSwap, a USC CSCI 544 study of language models, and published work on battery management."
+        description="USC CSCI 544 BrainSwap research and published battery management work."
         path="/publications"
       />
 
@@ -16,33 +16,23 @@ export default function Publications() {
           <div className="section-head reveal">
             <div>
               <h2>Research and publications</h2>
-              <p>Course research at USC and published work on battery management.</p>
+              <p>
+                Research on language models at USC and a published study of battery management.
+              </p>
             </div>
-            <Link className="btn" to="/projects">All projects</Link>
-          </div>
-
-          <article className="case-study reveal">
-            <div className="case-study-media">
-              <img src="/assets/brainswap.svg" alt="Mean perplexity increased from 141.7 without memory slots to 153.2 with 64 slots." />
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <Link className="btn" to="/projects">
+                Projects
+              </Link>
+              <a
+                className="btn primary"
+                href="https://milestoneresearch.in/JOURNALS/index.php/IJCLI/article/view/82"
+                target="_blank"
+                rel="noopener"
+              >
+                Open publication
+              </a>
             </div>
-            <div className="case-study-copy">
-              <span className="eyebrow">USC · CSCI 544 · Fall 2026 · Course research</span>
-              <h3>BrainSwap</h3>
-              <p>Can a language model predict the next word more accurately if it can look up learned memories? On 20 Newsgroups, adding 64 Hopfield memory slots made predictions worse. Perplexity rose by 8% across three random seeds.</p>
-              <p>We compared two versions of the same decoder so that the memory slots were the only difference. A separate standard transformer scored 134.6. Lower perplexity means better predictions.</p>
-            </div>
-          </article>
-          <div className="grid grid-2" style={{marginBlock: '24px'}}>
-            <article className="card reveal">
-              <h3>How we tested it</h3>
-              <p>Our six-person team ran 334 training jobs across ten tasks in PyTorch. We recorded our predictions before running the experiments and matched the data, random seeds and training budgets for the main comparisons.</p>
-              <p>For intent classification, we tested whether the model could recognize new categories from stored examples without retraining. It could, but we found no clear advantage over looking up the nearest examples directly.</p>
-            </article>
-            <article className="card reveal">
-              <h3>What explained the memory savings?</h3>
-              <p>On long texts, recurrent networks used less GPU memory than a transformer. To isolate the effect of spiking neurons, we tested a second network with the same architecture and continuous outputs.</p>
-              <p>Both networks saved memory and updated predictions at a steady cost per word. Both also trained more slowly on long texts. The results point to recurrence as the source of the savings.</p>
-            </article>
           </div>
 
           <div className="grid grid-2">
@@ -74,6 +64,16 @@ export default function Publications() {
             </article>
           </div>
 
+          <hr className="sep" />
+
+          <article className="card reveal">
+            <h3>BrainSwap · USC CSCI 544 course research · Fall 2026</h3>
+            <ul>
+              <li>Our six-person team tested associative memory and spiking neurons in ten tasks across 334 training runs. We matched data, random seeds and training budgets for the main comparisons.</li>
+              <li>On 20 Newsgroups, adding 64 learned Hopfield memory slots to the same decoder raised mean perplexity from 141.7 to 153.2 across three seeds. The separate standard transformer scored 134.6. Lower is better.</li>
+              <li>Stored examples helped identify new intents without retraining, but showed no clear advantage over nearest-neighbor lookup. On long texts, recurrent networks with and without spikes both reduced GPU memory use.</li>
+            </ul>
+          </article>
         </div>
       </section>
     </>

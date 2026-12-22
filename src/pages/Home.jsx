@@ -18,7 +18,7 @@ export default function Home() {
           <div className="hero-copy reveal">
             <div className="availability"><span aria-hidden="true" /> Los Angeles · Open to 2027 software engineering roles</div>
             <p className="hero-role">Software Engineer · Backend &amp; Applied AI</p>
-            <h1>Backend systems for <span className="accent">healthcare and developer tools.</span></h1>
+            <h1>Building reliable software for <span className="accent">high-stakes systems.</span></h1>
             <p className="hero-deck">At Oracle, I rebuilt a pipeline processing 600,000 records a day. At Keck Medicine, I built a real-time bed capacity service piloted in the recovery unit.</p>
             <div className="cta-row hero-actions">
               <Link className="btn primary" to="/projects">View selected work <span aria-hidden="true">↗</span></Link>
@@ -69,11 +69,12 @@ export default function Home() {
       </div></section>
 
       <section className="section focus-section"><div className="container focus-grid">
-        <div className="reveal"><span className="section-index">03 · USC research</span><h2>Does memory help a language model?</h2>
-          <p>In BrainSwap, our six-person CSCI 544 team tested associative memory and spiking neurons across ten tasks. We ran 334 training jobs to compare models under matched conditions.</p>
-          <Link className="text-link" to="/publications">Read the BrainSwap findings →</Link>
+        <div className="reveal"><span className="section-index">03 · USC research</span><h2>BrainSwap</h2><p>In CSCI 544, our six-person team tested whether associative memory and spiking neurons help language models. We ran 334 training jobs across ten tasks.</p></div>
+        <div className="focus-list reveal">
+          <div className="focus-item"><span>Method · 01</span><strong>Matched comparisons</strong><p>We matched training data, budgets and random seeds to isolate each change.</p></div>
+          <div className="focus-item"><span>Result · 02</span><strong>Next-word prediction</strong><p>Adding 64 memory slots raised perplexity from 141.7 to 153.2 on 20 Newsgroups. Lower is better.</p></div>
+          <div className="focus-item"><span>Finding · 03</span><strong>GPU memory</strong><p>Recurrent models used less memory on long texts, whether or not their neurons spiked.</p></div>
         </div>
-        <div className="reveal"><img style={{width: '100%'}} src="/assets/brainswap.svg" alt="On 20 Newsgroups, adding 64 memory slots worsened perplexity from 141.7 to 153.2." /></div>
       </div></section>
 
       <section className="section toolkit-section"><div className="container toolkit-grid reveal"><div><span className="section-index">04 · Toolkit</span><h2>Built across the stack.</h2></div><div className="toolkit-groups"><p><b>Web development</b><span>Python · FastAPI · React · Express</span></p><p><b>Data</b><span>PostgreSQL · Snowflake · Redis · MongoDB · CCL</span></p><p><b>AI / ML</b><span>PyTorch · LangGraph · LangChain · XGBoost · Transformers</span></p><p><b>Infrastructure</b><span>Docker · Kubernetes · GitHub Actions · Linux</span></p></div></div></section>
