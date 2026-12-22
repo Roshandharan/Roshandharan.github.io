@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+<title id="title">BrainSwap · Next-word prediction</title>
+<desc id="desc">On 20 Newsgroups the matched decoder scored 141.7 perplexity without memory slots and 153.2 with 64 slots. Lower is better.</desc>
+<rect width="800" height="450" rx="16" fill="#102036"/>
+<g font-family="system-ui,sans-serif" fill="#f6f8fd">
+<text x="48" y="60" font-size="20" letter-spacing="3" fill="#65e3ca">BRAINSWAP / CSCI 544</text>
+<text x="48" y="115" font-size="35" font-weight="600">Next-word prediction</text>
+<g font-size="23"><text x="48" y="166">Perplexity · lower is better</text>
+<text x="48" y="245">No slots</text><text x="48" y="326">64 slots</text>
+<rect x="170" y="210" width="453.44" height="52" rx="5" fill="#65e3ca"/>
+<rect x="170" y="291" width="490.24" height="52" rx="5" fill="#a0baff"/>
+<text x="636" y="245">141.7</text><text x="673" y="326">153.2</text>
+<text x="48" y="402" fill="#c4d2e8">20 Newsgroups · Mean across three seeds</text></g></g></svg>

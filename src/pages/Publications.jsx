@@ -6,8 +6,8 @@ export default function Publications() {
   return (
     <>
       <Seo
-        title="Publications | Roshan Dharan"
-        description="Publications and peer-reviewed work."
+        title="Research and Publications | Roshan Dharan"
+        description="USC CSCI 544 BrainSwap research and published battery management work."
         path="/publications"
       />
 
@@ -15,10 +15,9 @@ export default function Publications() {
         <div className="container">
           <div className="section-head reveal">
             <div>
-              <h2>Publications</h2>
+              <h2>Research and publications</h2>
               <p>
-                Peer-reviewed work and public write-ups. For each, you can highlight methodology, results, and
-                reproducibility artifacts.
+                Research on language models at USC and a published study of battery management.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -68,11 +67,11 @@ export default function Publications() {
           <hr className="sep" />
 
           <article className="card reveal">
-            <h3>Suggested additions</h3>
+            <h3>BrainSwap · USC CSCI 544 course research · Fall 2026</h3>
             <ul>
-              <li>Add a short abstract and key metrics (dataset size, evaluation protocol, and headline results).</li>
-              <li>Link a reproducibility repo (code, environment, checkpoints) if publicly shareable.</li>
-              <li>Include a one-slide visual summary for faster scanning.</li>
+              <li>Our six-person team tested associative memory and spiking neurons in ten tasks across 334 training runs. We matched data, random seeds and training budgets for the main comparisons.</li>
+              <li>On 20 Newsgroups, adding 64 learned Hopfield memory slots to the same decoder raised mean perplexity from 141.7 to 153.2 across three seeds. The separate standard transformer scored 134.6. Lower is better.</li>
+              <li>Stored examples helped identify new intents without retraining, but showed no clear advantage over nearest-neighbor lookup. On long texts, recurrent networks with and without spikes both reduced GPU memory use.</li>
             </ul>
           </article>
         </div>

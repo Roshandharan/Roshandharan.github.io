@@ -1,7 +1,7 @@
-// Ported 1:1 from projects.html's data-* attributes and markup.
-// `order` mirrors the original data-order values used for the sort control.
-
+// Sort by project month (YYYYMM).
 export const TAG_PILLS = [
+  'Research',
+  'Distributed Systems',
   'AI Agents',
   'LangGraph',
   'RAG',
@@ -18,17 +18,47 @@ export const TAG_PILLS = [
 
 export const PROJECTS = [
   {
+    id: 'distributed-task-queue',
+    featured: true,
+    title: 'Distributed Task Queue',
+    meta: 'Python • Redis • PostgreSQL • FastAPI',
+    tags: ['Personal', 'Python', 'Distributed Systems'],
+    order: 202612,
+    cover: '/assets/queue.svg',
+    desc: 'A priority queue that recovers interrupted jobs when workers crash.',
+    bullets: [
+      'Redis schedules jobs. PostgreSQL stores durable job state so another worker can reclaim a job after its lease expires.',
+      'A 5,000-job test killed 33 workers and cleared Redis. The queue recovered 104 interrupted jobs with zero losses and three duplicate executions.',
+    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Roshandharan/distributed-task-queue' }],
+  },
+  {
+    id: 'brainswap',
+    title: 'BrainSwap',
+    featured: true,
+    meta: 'USC • CSCI 544 • Fall 2026 • PyTorch',
+    tags: ['Research', 'Python', 'PyTorch', 'Deep Learning'],
+    order: 202612,
+    cover: '/assets/brainswap.svg',
+    desc: 'Our six-person team tested whether associative memory or spiking neurons improve language models across ten tasks and 334 training runs.',
+    bullets: [
+      'Adding 64 learned memory slots raised perplexity from 141.7 to 153.2 on 20 Newsgroups. The matched decoder predicted the next word better without the slots.',
+      'Recurrent models used less GPU memory on long texts. A matched model without spikes shared that benefit.',
+    ],
+    links: [{ label: 'Read research summary', href: '/publications' }],
+  },
+  {
     id: 'rag-codebase-agent',
     featured: true,
-    title: 'RAG-Powered Codebase Q&A Agent',
+    title: 'Codebase Search and Q&A',
     meta: 'LangChain • ChromaDB • sentence-transformers • Feb 2026 – Apr 2026 • Personal project',
     tags: ['Personal', 'Python', 'AI Agents', 'RAG'],
-    order: 3001,
+    order: 202604,
     cover: '/assets/rag-agent-project.svg',
-    desc: 'Point it at any public GitHub repo and ask natural-language questions about the code — answers are cited down to the exact file and chunk they were drawn from.',
+    desc: 'Ask questions about a public GitHub repository and trace answers to the source files and code chunks used for retrieval.',
     bullets: [
-      "Created a RAG pipeline using language-aware chunking and MMR retrieval over locally-embedded vector search, ingesting any GitHub repo — Flask's 88 files into 573 chunks in 5.8 seconds — and answering cited codebase questions.",
-      'Ran a 10-query retrieval eval, tuning MMR to raise hit-rate@k from 70% to 90%, then shipped git-diff-based incremental re-ingestion, a SQLite-backed repo registry, and size/timeout guards for production hardening.',
+      'FastAPI handles ingestion and questions. The indexer splits code at function and class boundaries where possible, caches embeddings and updates changed files using Git diffs.',
+      'Tuning maximal marginal relevance improved retrieval hits from 7 to 9 on a ten-question evaluation set.',
     ],
     diagram: {
       src: '/assets/rag-agent-architecture.svg',
@@ -36,7 +66,6 @@ export const PROJECTS = [
     },
     links: [
       { label: 'GitHub', href: 'https://github.com/Roshandharan/rag-codebase-agent' },
-      { label: 'Live demo', href: 'https://rag-codebase-agent-ui.onrender.com' },
     ],
   },
   {
@@ -45,12 +74,12 @@ export const PROJECTS = [
     title: 'Hospital AI Command Center',
     meta: 'LangGraph • XGBoost • SHAP • ChromaDB • Claude • FastAPI • Mar 2026 – Jul 2026 • Personal project',
     tags: ['Personal', 'Python', 'AI Agents', 'LangGraph'],
-    order: 3000,
+    order: 202607,
     cover: '/assets/hospital-command-project.svg',
-    desc: 'Real-time multi-agent system that fires on every HL7 ADT event — scoring patient risk, retrieving clinical guidelines, and synthesizing an intervention plan the instant the moment for action exists, instead of a dashboard someone checks later.',
+    desc: 'A hospital operations prototype that turns admission, discharge and transfer events into risk assessments and suggested interventions.',
     bullets: [
-      'Deployed a real-time multi-agent system (LangGraph StateGraph, conditional routing) firing on every ADT event, running five XGBoost risk classifiers with SHAP explainability at 0.77–0.83 validation AUC.',
-      'Built a Claude-powered intervention agent that synthesizes five risk scores and a ChromaDB RAG layer over 10 CMS/HEDIS documents into structured JSON action plans with named assignees, logged to PostgreSQL and broadcast live via SSE with Accept/Override/Escalate attribution.',
+      'An eight-node LangGraph workflow scores risk and routes cases to checks for sepsis, discharge readiness, bed availability and medication safety.',
+      'The pipeline retrieves guidelines and generates suggested actions. The browser dashboard receives updates through server-sent events and records staff responses.',
     ],
     diagram: {
       src: '/assets/hospital-architecture.svg',
@@ -58,10 +87,6 @@ export const PROJECTS = [
     },
     links: [
       { label: 'GitHub', href: 'https://github.com/Roshandharan/hospital-ai-command-center' },
-      {
-        label: 'Live demo',
-        href: 'https://hospital-ai-command-center-production.up.railway.app/dashboard',
-      },
     ],
   },
   {
@@ -69,25 +94,26 @@ export const PROJECTS = [
     title: 'ICU Outcome Prediction',
     meta: 'Sklearn • PyTorch • Streamlit • Jan 2025 – May 2025 • Personal project',
     tags: ['Sklearn', 'PyTorch', 'Streamlit', 'Personal'],
-    order: 2001,
+    order: 202505,
     cover: '/assets/icu-project-cover.svg',
-    desc: 'Built a multimodal ICU outcome predictor combining LSTM vital sign modeling with BioClinicalBERT embeddings of clinical notes.',
+    desc: 'An experiment in predicting ICU outcomes from sample clinical notes and exploring models for time-series data.',
     bullets: [
-      'Implemented TF-IDF feature extraction from 5,000+ clinical note features with logistic regression as a baseline and improved AUROC by 6–8% over NLP-only models.',
-      'Designed end-to-end ML workflows and deployed the model as a REST API service with CI/CD integration for reproducibility.',
+      'Split the sample data before fitting a TF-IDF vocabulary of up to 5,000 features and training a logistic regression baseline.',
+      'Implemented separate components for BioClinicalBERT text embeddings and an LSTM classifier.',
     ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Roshandharan/icu-outcome-prediction' }],
   },
   {
     id: '340b-extract',
     title: '340B Extract – Split Transaction File | Verity Solutions',
     meta: 'Oracle Health • Jan 2025 – Mar 2025',
     tags: ['Oracle Health'],
-    order: 2001,
+    order: 202503,
     cover: '/assets/340b-cover.svg',
     desc: 'Developed and maintained a detailed extract capturing medication dispenses at eligible facility locations, classifying each dispense (Inpatient, Outpatient, Medicaid/WAC) to ensure 340B compliance.',
     bullets: [
       'Modeled 25 core dispense data points and 14 auxiliary attributes (dose, strength, volume, quantity, 340B quantity) to support Verity processing.',
-      'Delivered encrypted .txt files via MoveIt and exposed the extract through a reporting portal for ad-hoc execution, saving ~114 hours/year and driving more than $12M/year in pharmacy drug spend savings.',
+      'Delivered encrypted .txt files via MoveIt and exposed the extract through a reporting portal for ad-hoc execution, saving ~114 hours/year and supporting $12M in eligible drug savings.',
     ],
   },
   {
@@ -95,7 +121,7 @@ export const PROJECTS = [
     title: 'CLABSI Audit Report | Central Line–Associated Bloodstream Infection',
     meta: 'Oracle Health • Jan 2025 – Mar 2025',
     tags: ['Oracle Health'],
-    order: 2001,
+    order: 202503,
     cover: '/assets/clabsi-cover.svg',
     desc: 'Built a report providing comprehensive information on patients with central lines and associated continuous infusions to support CLABSI auditing and patient safety.',
     bullets: [
@@ -108,7 +134,7 @@ export const PROJECTS = [
     title: 'HIDI Extract | District of Columbia Hospital Association',
     meta: 'Oracle Health • Sep 2024 – Dec 2024',
     tags: ['Oracle Health'],
-    order: 2009,
+    order: 202412,
     cover: '/assets/hidi-cover.svg',
     desc: 'Developed a data collection and reporting solution for UB-04 claims under DCHA requirements using structured record types (A–G) based on HIDI specifications.',
     bullets: [
@@ -121,7 +147,7 @@ export const PROJECTS = [
     title: 'MedeAnalytics | Patient Account, Charges, Transaction, UCRN Files',
     meta: 'Oracle Health • Sep 2024 – Dec 2024',
     tags: ['Oracle Health'],
-    order: 2009,
+    order: 202412,
     cover: '/assets/mede-cover.svg',
     desc: 'Engineered SQL pipelines generating patient accounting data files (Patient Account, Charges, Transaction, UCRN) consumed by MedeAnalytics.',
     bullets: [
@@ -134,7 +160,7 @@ export const PROJECTS = [
     title: 'Power BI Report Migration from On-Premise to Snowflake',
     meta: 'Oracle Cerner • May 2023 – Jun 2023',
     tags: ['Oracle Cerner'],
-    order: 2005,
+    order: 202306,
     cover: '/assets/power-cover.svg',
     desc: 'Migrated associate- and project-centric Power BI reports from on-prem/SharePoint sources to Snowflake, rebuilding all KPIs and calculations using DAX.',
     bullets: [
@@ -147,7 +173,7 @@ export const PROJECTS = [
     title: 'Web Automation Using Selenium',
     meta: 'Oracle Cerner • Jan 2023 – Jun 2023',
     tags: ['Oracle Cerner'],
-    order: 2001,
+    order: 202306,
     cover: '/assets/auto-cover.svg',
     desc: 'Automated ingestion of offline project data (Excel) into web-based systems using Selenium WebDriver.',
     bullets: [
@@ -160,7 +186,7 @@ export const PROJECTS = [
     title: 'AI-Powered Battery Management System',
     meta: 'Python • Deep Learning • May 2023 – Nov 2023',
     tags: ['Python', 'Deep Learning'],
-    order: 2005,
+    order: 202311,
     cover: '/assets/battery-cover.svg',
     desc: 'Engineered deep learning models predicting EV battery State of Charge (SoC) and State of Health (SoH) across 5,000+ charging cycles.',
     bullets: [
@@ -173,7 +199,7 @@ export const PROJECTS = [
     title: 'Face Mask Detection Using TensorFlow and Python',
     meta: 'REVA University • Oct 2021 – Nov 2021',
     tags: ['REVA University'],
-    order: 2010,
+    order: 202111,
     cover: '/assets/facemask-cover.svg',
     desc: 'Built an object detection model trained on labeled images to classify faces with and without masks.',
     bullets: [
@@ -185,12 +211,13 @@ export const PROJECTS = [
     title: 'Blood Bank Management Using AWS',
     meta: 'REVA University • Feb 2022 – Apr 2022',
     tags: ['REVA University'],
-    order: 2002,
+    order: 202204,
     cover: '/assets/blood-cover.svg',
-    desc: 'Deployed a Blood Bank Management System using Amazon Lightsail with configuration via Remote Desktop Protocol (RDP).',
+    desc: 'A university project exploring blood donor records with Flask and Amazon Lightsail.',
     bullets: [
-      'Configured inbound rules, HTTP host headers, and related settings to securely host and expose the web application.',
-      'Demonstrated end-to-end deployment and basic DevOps practices on AWS.',
+      'Defined routes to list donors and add records with a name and blood type.',
+      'The repository contains the donor routes and placeholders for inventory and blood requests.',
     ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Roshandharan/blood-bank-management-using-aws' }],
   },
 ];
