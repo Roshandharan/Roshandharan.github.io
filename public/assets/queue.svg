@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#102036"/>
+<g font-family="monospace" fill="#65e3ca" font-size="22">
+<text x="70" y="90">TASKQ / FAILURE RECOVERY TEST</text>
+<text x="70" y="192" fill="white" font-size="64" font-weight="bold">5,000 jobs</text>
+<path stroke="#406078" d="M70 225H730"/>
+<text x="70" y="280">33 worker crashes + 1 Redis wipe</text>
+<text x="70" y="332" fill="white">104 recovered · 3 ran twice</text>
+<text x="70" y="384">0 lost</text></g></svg>

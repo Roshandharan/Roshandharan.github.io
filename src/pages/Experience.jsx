@@ -76,26 +76,18 @@ export default function Experience() {
             <article className="card reveal">
               <div className="timeline-head">
                 <div className="media logo">
-                  <img src="/assets/keck.png" alt="Keck School of Medicine of USC logo" loading="lazy" />
+                  <img src="/assets/keck.png" alt="Keck Medicine of USC logo" loading="lazy" />
                 </div>
                 <div>
-                  <h3>Keck School of Medicine of USC</h3>
+                  <h3>Keck Medicine of USC</h3>
                   <div className="meta">Software Engineer Intern • Los Angeles, CA • Nov 2025 – Present</div>
                 </div>
               </div>
               <ul>
-                <li>
-                  Contribute to a Tiger Team developing a predictive no-show workflow spanning Snowflake data,
-                  versioned XGBoost models, and Keck Care API integration for Cerner RevCycle.
-                </li>
-                <li>
-                  Evaluated transformer-based summarization approaches in Keck&rsquo;s AI sandbox and engineered a
-                  Python/LaTeX quality-assurance pipeline to identify errors across 2,000+ generated responses.
-                </li>
-                <li>
-                  Developed and presented a Cerner-focused capacity-management prototype for a Spring 2026
-                  hackathon workshop, exploring bed availability, discharge flow, and staffing constraints.
-                </li>
+                <li>Built a real-time bed capacity service using Cerner admission, discharge and transfer events. The team piloted it in the post-anesthesia care unit.</li>
+                <li>Led a six-person team developing a no-show prediction prototype with synthetic appointments, Snowflake, XGBoost and FastAPI.</li>
+                <li>Built an evaluation pipeline that scored more than 2,000 patient transfer summaries.</li>
+                <li>Shadowed staff across roughly 18 case-management roles. I’m building a Microsoft Copilot Studio assistant that summarizes information across these workflows in one place.</li>
               </ul>
             </article>
 

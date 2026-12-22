@@ -4,8 +4,8 @@ import CopyEmailButton from '../components/CopyEmailButton.jsx';
 
 const EMAIL = 'roshandharan.shashidharan@usc.edu';
 const selectedWork = [
-  { eyebrow: 'Agentic healthcare systems', title: 'Hospital AI Command Center', image: '/assets/hospital-command-project.svg', alt: 'Hospital AI Command Center interface and system overview', summary: 'A real-time multi-agent workflow that reacts to HL7 ADT events, scores clinical risk, retrieves guidelines, and produces attributable intervention plans.', metric: '5 models · 0.77–0.83 AUC', stack: 'LangGraph · XGBoost · Claude · FastAPI', href: 'https://github.com/Roshandharan/hospital-ai-command-center' },
-  { eyebrow: 'Retrieval and developer tooling', title: 'RAG Codebase Q&A Agent', image: '/assets/rag-agent-project.svg', alt: 'RAG Codebase Q and A agent interface', summary: 'Ingests a public GitHub repository and answers natural-language questions with citations to the exact source chunks used for retrieval.', metric: '90% hit-rate@k', stack: 'LangChain · ChromaDB · Python', href: 'https://github.com/Roshandharan/rag-codebase-agent' },
+  { eyebrow: 'Distributed systems', title: 'Distributed Task Queue', image: '/assets/queue.svg', alt: 'Worker recovery test results', summary: 'A Python queue with durable job state and expiring worker leases. In one test, 33 worker crashes and a Redis wipe interrupted 104 jobs. All recovered, and three jobs ran twice.', metric: '0 of 5,000 jobs lost', stack: 'Python · Redis · PostgreSQL · FastAPI', href: 'https://github.com/Roshandharan/distributed-task-queue' },
+  { eyebrow: 'Retrieval and developer tooling', title: 'Codebase Search and Q&A', image: '/assets/rag-agent-project.svg', alt: 'RAG Codebase Q and A agent interface', summary: 'Ingests a public GitHub repository and answers natural-language questions with citations to the exact source chunks used for retrieval.', metric: '9 hits in 10 test queries', stack: 'LangChain · ChromaDB · Python', href: 'https://github.com/Roshandharan/rag-codebase-agent' },
 ];
 
 export default function Home() {
@@ -17,9 +17,9 @@ export default function Home() {
         <div className="container hero-redesign-grid">
           <div className="hero-copy reveal">
             <div className="availability"><span aria-hidden="true" /> Los Angeles · Open to 2027 software engineering roles</div>
-            <p className="hero-role">Backend &amp; AI Engineer</p>
+            <p className="hero-role">Software Engineer · Backend &amp; Applied AI</p>
             <h1>Building reliable software for <span className="accent">high-stakes systems.</span></h1>
-            <p className="hero-deck">I build production backend and AI systems for healthcare—processing 600K records a day, improving clinical operations, and turning complex infrastructure into measurable outcomes.</p>
+            <p className="hero-deck">I build backend systems and developer tools. At Oracle, I rebuilt a pipeline processing 600,000 records a day. At Keck Medicine, I built a real-time bed capacity service piloted in the recovery unit.</p>
             <div className="cta-row hero-actions">
               <Link className="btn primary" to="/projects">View selected work <span aria-hidden="true">↗</span></Link>
               <a className="btn" href="/assets/Roshan_Dharan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
@@ -40,14 +40,14 @@ export default function Home() {
       <section className="proof-strip" aria-label="Selected impact">
         <div className="container proof-grid">
           <div><strong>600K</strong><span>records processed daily</span></div>
-          <div><strong>$200M</strong><span>in decisions informed</span></div>
-          <div><strong>$12M</strong><span>operating cost reduction</span></div>
+          <div><strong>77%</strong><span>faster billing report</span></div>
+          <div><strong>$12M</strong><span>eligible drug savings supported</span></div>
           <div><strong>$1M+</strong><span>projected annual savings</span></div>
         </div>
       </section>
 
       <section className="section selected-work"><div className="container">
-        <div className="section-head reveal"><div><span className="section-index">01 · Selected work</span><h2>Systems, not demos.</h2><p>Projects built around retrieval quality, observable decisions, and production-minded safeguards.</p></div><Link className="text-link" to="/projects">Explore all projects <span aria-hidden="true">→</span></Link></div>
+        <div className="section-head reveal"><div><span className="section-index">01 · Selected work</span><h2>Reliability and retrieval.</h2><p>How I tested worker recovery and measured search quality.</p></div><Link className="text-link" to="/projects">Explore all projects <span aria-hidden="true">→</span></Link></div>
         <div className="case-study-list">
           {selectedWork.map((project) => <article className="case-study reveal" key={project.title}>
             <div className="case-study-media"><img src={project.image} alt={project.alt} loading="lazy" decoding="async" /></div>
@@ -77,7 +77,7 @@ export default function Home() {
         </div>
       </div></section>
 
-      <section className="section toolkit-section"><div className="container toolkit-grid reveal"><div><span className="section-index">04 · Toolkit</span><h2>Built across the stack.</h2></div><div className="toolkit-groups"><p><b>Backend</b><span>Python · Java · FastAPI · Spring Boot · REST APIs</span></p><p><b>Data</b><span>PostgreSQL · Snowflake · Redis · MongoDB · CCL</span></p><p><b>AI / ML</b><span>PyTorch · LangGraph · LangChain · XGBoost · Transformers</span></p><p><b>Infrastructure</b><span>AWS · GCP · Docker · Kubernetes · GitHub Actions</span></p></div></div></section>
+      <section className="section toolkit-section"><div className="container toolkit-grid reveal"><div><span className="section-index">04 · Toolkit</span><h2>Built across the stack.</h2></div><div className="toolkit-groups"><p><b>Web development</b><span>Python · FastAPI · REST APIs · React</span></p><p><b>Data</b><span>PostgreSQL · Snowflake · Redis · MongoDB · CCL</span></p><p><b>AI / ML</b><span>PyTorch · LangGraph · LangChain · XGBoost · Transformers</span></p><p><b>Infrastructure</b><span>AWS · GCP · Docker · Kubernetes · GitHub Actions</span></p></div></div></section>
 
       <section className="section closing-cta"><div className="container"><div className="closing-cta-inner reveal"><div><span className="section-index">Let’s build something useful</span><h2>Looking for a backend or AI engineer?</h2><p>I’m interested in teams solving difficult infrastructure, healthcare, and applied AI problems.</p></div><div className="cta-row"><CopyEmailButton id="copyEmailFooter" className="btn primary" email={EMAIL}>Copy email</CopyEmailButton><Link className="btn" to="/resume">View resume</Link></div></div></div></section>
     </>

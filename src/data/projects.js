@@ -2,6 +2,7 @@
 // `order` mirrors the original data-order values used for the sort control.
 
 export const TAG_PILLS = [
+  'Distributed Systems',
   'AI Agents',
   'LangGraph',
   'RAG',
@@ -18,9 +19,24 @@ export const TAG_PILLS = [
 
 export const PROJECTS = [
   {
+    id: 'distributed-task-queue',
+    featured: true,
+    title: 'Distributed Task Queue',
+    meta: 'Python • Redis • PostgreSQL • FastAPI',
+    tags: ['Personal', 'Python', 'Distributed Systems'],
+    order: 3002,
+    cover: '/assets/queue.svg',
+    desc: 'A priority queue that recovers interrupted jobs when workers crash.',
+    bullets: [
+      'Redis schedules jobs. PostgreSQL stores durable job state so another worker can reclaim a job after its lease expires.',
+      'A 5,000-job test killed 33 workers and cleared Redis. The queue recovered 104 interrupted jobs with zero losses and three duplicate executions.',
+    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Roshandharan/distributed-task-queue' }],
+  },
+  {
     id: 'rag-codebase-agent',
     featured: true,
-    title: 'RAG-Powered Codebase Q&A Agent',
+    title: 'Codebase Search and Q&A',
     meta: 'LangChain • ChromaDB • sentence-transformers • Feb 2026 – Apr 2026 • Personal project',
     tags: ['Personal', 'Python', 'AI Agents', 'RAG'],
     order: 3001,
@@ -36,7 +52,6 @@ export const PROJECTS = [
     },
     links: [
       { label: 'GitHub', href: 'https://github.com/Roshandharan/rag-codebase-agent' },
-      { label: 'Live demo', href: 'https://rag-codebase-agent-ui.onrender.com' },
     ],
   },
   {
@@ -58,10 +73,6 @@ export const PROJECTS = [
     },
     links: [
       { label: 'GitHub', href: 'https://github.com/Roshandharan/hospital-ai-command-center' },
-      {
-        label: 'Live demo',
-        href: 'https://hospital-ai-command-center-production.up.railway.app/dashboard',
-      },
     ],
   },
   {
